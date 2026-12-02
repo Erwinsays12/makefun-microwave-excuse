@@ -1,0 +1,1 @@
+{"description":"Writes the microwave's funniest one-line excuse to /output/entry.txt","engines":{"node":">=22.18"},"license":"MIT","name":"makefun-microwave-excuse","type":"module","version":"1.0.0"}
