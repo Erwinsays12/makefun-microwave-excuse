@@ -6,13 +6,13 @@
 // as an excuse the microwave itself gives, land as a single line, carry one
 // concrete scene plus one twist, and stay light enough for a kitchen screen.
 //
-// Champion (102 characters, one sentence, first-person appliance voice):
+// Champion (105 characters, one sentence, first-person appliance voice):
 //   "I gave your soup a full two-minute tour of the inside and it still
 //    came back cold, so that's on the soup."
 // The spin is the tour; the cold food is the soup's fault. Deadpan blame
 // shift, no second sentence, no hashtag, no stage direction.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const EXCUSE =
@@ -37,4 +37,13 @@ const OUT = process.env.ENTRY_OUTPUT ?? "/output/entry.txt";
 validate(EXCUSE);
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, EXCUSE, "utf8");
+// Read back and verify: a silent short write or encoding slip must fail
+// loudly instead of shipping a wrong entry file.
+const written = readFileSync(OUT, "utf8");
+if (written !== EXCUSE) {
+  throw new Error(
+    `read-back mismatch: expected ${EXCUSE.length} characters, got ${written.length}`,
+  );
+}
+validate(written);
 console.log(`wrote ${EXCUSE.length} characters to ${OUT}`);
